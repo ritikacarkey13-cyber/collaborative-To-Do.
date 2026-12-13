@@ -1,0 +1,152 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "..",
+    "version": "1.0.0",
+    "description": ""
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5008"
+    }
+  ],
+  "paths": {
+    "/api/tasks": {
+      "post": {
+        "summary": "Create Task",
+        "responses": {},
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "isCompleted": {
+                      "type": "boolean"
+                    },
+                    "dueDate": {
+                      "type": "string",
+                      "format": "date"
+                    }
+                  }
+                }
+              },
+              "example": [
+                {
+                  "title": "Create a Family Tree",
+                  "description": "Collect family information and design a family tree",
+                  "isCompleted": false,
+                  "dueDate": "2026-12-25"
+                },
+                {
+                  "title": "Design a Dream House",
+                  "description": "Draw a floor plan for a future house",
+                  "isCompleted": true,
+                  "dueDate": "2026-12-08"
+                },
+                {
+                  "title": "Organize a Treasure Hunt",
+                  "description": "Prepare hidden clues and prizes for friends",
+                  "isCompleted": false,
+                  "dueDate": "2026-12-24"
+                },
+                {
+                  "title": "Restore an Old Bicycle",
+                  "description": "Repair the brakes and repaint the bicycle",
+                  "isCompleted": true,
+                  "dueDate": "2026-12-10"
+                },
+                {
+                  "title": "Create a Personal Expense Journal",
+                  "description": "Record daily expenses and track monthly savings",
+                  "isCompleted": false,
+                  "dueDate": "2026-12-31"
+                },
+                {
+                  "title": "Make a Homemade Telescope",
+                  "description": "Assemble lenses and materials to observe the moon",
+                  "isCompleted": true,
+                  "dueDate": "2026-12-09"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "Get all tasks",
+        "responses": {}
+      }
+    },
+    "/api/tasks/6b1b998f72d5c449f315cb22": {
+      "get": {
+        "summary": "Get task by id",
+        "responses": {}
+      }
+    },
+    "/api/tasks/6b1b998f72d5c449f315cb21": {
+      "get": {
+        "summary": "before update tasks",
+        "responses": {}
+      },
+      "put": {
+        "summary": "Update tasks",
+        "responses": {},
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "isCompleted": {
+                    "type": "boolean"
+                  },
+                  "dueDate": {
+                    "type": "string",
+                    "format": "date"
+                  }
+                }
+              },
+              "example": {
+                "title": "Eating Food",
+                "description": "I am fine thank you",
+                "isCompleted": false,
+                "dueDate": "2026-11-30"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tasks/6b1b998f72d5c449f315cb25": {
+      "get": {
+        "summary": "Before delete task",
+        "responses": {}
+      },
+      "delete": {
+        "summary": "Delete task",
+        "responses": {}
+      }
+    },
+    "/api/tasks/123678": {
+      "get": {
+        "summary": "Test invalid task ID",
+        "responses": {}
+      }
+    }
+  }
+}
